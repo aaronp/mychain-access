@@ -1,6 +1,5 @@
 import { MyChain } from '@mychain/sdk/auth'
-import { signingUrl } from '@mychain/protocol/authWire'
-import { createWallets, popupLink, windowWallet } from '@mychain/wallet'
+import { createWallets, withSigningWallet } from '@mychain/wallet'
 import type { Wallet } from '@mychain/signer'
 import type { Address, Hex } from 'viem'
 import { walletSender } from '@mychain/sdk'
@@ -44,16 +43,9 @@ export async function identify(provider: Provider, chain: string, log: Observe) 
 // Each explicit action owns a short-lived wallet connection.
 export async function useWallet(provider: Provider, address: Address, chain: Chain, purpose: string,
   log: Observe, to: Address, data: Hex, selection: AbortSignal) {
-  // Older MyChain builds render the approval panel below the full-height identity screen.
-  const url = provider.signIn ? new URL('#cards', provider.endpoint).href : signingUrl(provider.endpoint, address)
   const signal = AbortSignal.any([selection, AbortSignal.timeout(300_000)])
-  const link = await popupLink(url, signal)()
-  try {
-    return await bindWallet(windowWallet(async () => link), provider, address, chain, purpose, log, signal).send(to, data)
-  } catch (error) {
-    signal.throwIfAborted()
-    throw error
-  } finally { link.close() }
+  return withSigningWallet(provider, address, wallet =>
+    bindWallet(wallet, provider, address, chain, purpose, log, signal).send(to, data), signal)
 }
 
 export function bindWallet(wallet: Wallet, provider: Provider, address: Address, chain: Chain, purpose: string, log: Observe, signal?: AbortSignal) {

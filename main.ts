@@ -19,7 +19,7 @@ function select(key: Key) {
     address: key.address,
     send(to, data, signal) {
       if (!operation) throw Error('No active operation')
-      if (key.provider.signIn) status('Review the grant request in ' + key.name + '. If you see “Opening wallet…”, scroll down to the approval.')
+      status('Review the request in ' + key.name + '.')
       return useWallet(key.provider, key.address, lab, operation.title, operation.log, to, data, signal)
     },
   })
