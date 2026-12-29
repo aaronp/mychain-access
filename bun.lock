@@ -1,0 +1,231 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "mychain-access",
+      "dependencies": {
+        "@mychain/bundle": "file:vendor/mychain-bundle-0.9.0.tgz",
+        "@mychain/contracts": "file:vendor/mychain-contracts-0.9.0.tgz",
+        "@mychain/daisy": "file:vendor/mychain-daisy-0.9.0.tgz",
+        "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0.tgz",
+        "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0.tgz",
+        "@mychain/signer": "file:vendor/mychain-signer-0.9.0.tgz",
+        "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0.tgz",
+        "revm-wasm": "0.3.1",
+        "sql.js": "1.17.0",
+        "viem": "^2.58.1",
+      },
+      "devDependencies": {
+        "@types/bun": "1.4.5",
+        "playwright": "1.65.1",
+        "typescript": "5.9.3",
+      },
+    },
+  },
+  "overrides": {
+    "@mychain/auth": "file:vendor/mychain-auth-0.9.0.tgz",
+    "@mychain/bundle": "file:vendor/mychain-bundle-0.9.0.tgz",
+    "@mychain/chain": "file:vendor/mychain-chain-0.9.0.tgz",
+    "@mychain/client": "file:vendor/mychain-client-0.9.0.tgz",
+    "@mychain/compile": "file:vendor/mychain-compile-0.9.0.tgz",
+    "@mychain/contacts": "file:vendor/mychain-contacts-0.9.0.tgz",
+    "@mychain/contracts": "file:vendor/mychain-contracts-0.9.0.tgz",
+    "@mychain/daisy": "file:vendor/mychain-daisy-0.9.0.tgz",
+    "@mychain/dapp": "file:vendor/mychain-dapp-0.9.0.tgz",
+    "@mychain/evm": "file:vendor/mychain-evm-0.9.0.tgz",
+    "@mychain/governance": "file:vendor/mychain-governance-0.9.0.tgz",
+    "@mychain/http": "file:vendor/mychain-http-0.9.0.tgz",
+    "@mychain/keygroup": "file:vendor/mychain-keygroup-0.9.0.tgz",
+    "@mychain/profile": "file:vendor/mychain-profile-0.9.0.tgz",
+    "@mychain/projections": "file:vendor/mychain-projections-0.9.0.tgz",
+    "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0.tgz",
+    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0.tgz",
+    "@mychain/signer": "file:vendor/mychain-signer-0.9.0.tgz",
+    "@mychain/store": "file:vendor/mychain-store-0.9.0.tgz",
+    "@mychain/stream": "file:vendor/mychain-stream-0.9.0.tgz",
+    "@mychain/sync": "file:vendor/mychain-sync-0.9.0.tgz",
+    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0.tgz",
+  },
+  "packages": {
+    "@adraffy/ens-normalize": ["@adraffy/ens-normalize@1.11.1", "", {}, "sha512-nhCBV3quEgesuf7c7KYfperqSS14T8bYuvJ8PcLJp6znkZpFc0AuW4qBtr8eKVyPPe/8RSr7sglCWPU5eaxwKQ=="],
+
+    "@eip-1193/over-port": ["@eip-1193/over-port@0.2.1", "", { "dependencies": { "eip-1193": "^0.7.2" } }, "sha512-jU9KaHQDLgISkkqsq6LLjxKMFNVvuUiJQDrLb3SHCDfT458b0UEJSRu6mf8USIHJpvXyYqJo3z64gsrKqZ91eg=="],
+
+    "@ethereumjs/binarytree": ["@ethereumjs/binarytree@10.2.0", "", { "dependencies": { "@ethereumjs/rlp": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@noble/hashes": "^2.4.0", "debug": "4.4.3", "lru-cache": "11.0.2" } }, "sha512-yX/0OCTQ8psclrkCia/BOd0bznMoPH2FJRjtfqNmNYX4JQCb+qOM8EbJHBQfSXqjSKOU+xd8QUlWgO8+xXP6Gw=="],
+
+    "@ethereumjs/block": ["@ethereumjs/block@10.2.0", "", { "dependencies": { "@ethereumjs/common": "^10.2.0", "@ethereumjs/mpt": "^10.2.0", "@ethereumjs/rlp": "^10.2.0", "@ethereumjs/tx": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@noble/curves": "^2.4.0", "@noble/hashes": "^2.4.0" } }, "sha512-I8lgoRVSNvBTxM5JPbkkicVb8TCMxrAyrs6Hl9cHnZ+4nLG3Wq/x2V7bYBjVmpR4HT7yDtXfKhwwZ6uxcNaK1w=="],
+
+    "@ethereumjs/common": ["@ethereumjs/common@10.2.0", "", { "dependencies": { "@ethereumjs/util": "^10.2.0", "eventemitter3": "5.0.4" } }, "sha512-VXFAQdQem25sQbaIMpfFPqay8FRYQJoRnekpKIsSrN3mLDtTAt7L+PRttmNmxffwwp8QO8OOLeJfCw2VHuJ2jw=="],
+
+    "@ethereumjs/evm": ["@ethereumjs/evm@10.2.0", "", { "dependencies": { "@ethereumjs/common": "^10.2.0", "@ethereumjs/statemanager": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@noble/curves": "^2.4.0", "@noble/hashes": "^2.4.0", "debug": "4.4.3", "eventemitter3": "5.0.4" } }, "sha512-PM8zOMXmDchScObPil9cOs0rUqkdakxVr2WmoC8zmXMh1qd534koL9KSCvFL6E7NPiwHaAtHn236z8ohcuGgQg=="],
+
+    "@ethereumjs/mpt": ["@ethereumjs/mpt@10.2.0", "", { "dependencies": { "@ethereumjs/rlp": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@noble/hashes": "^2.4.0", "debug": "4.4.3", "lru-cache": "11.0.2" } }, "sha512-0kyS4PxlufT6QP/Ikp4S5gwo3ajR1JCfJj8gV8m2CnH5JuZuVj6nNxQrqBlJ7IUYbhQf6yUBf10PIVA+CjQhzQ=="],
+
+    "@ethereumjs/rlp": ["@ethereumjs/rlp@10.2.0", "", { "bin": { "rlp": "bin/rlp.cjs" } }, "sha512-32OQHyAxYg3/MepqppKycSoSZfbtwYtjTQk5yF2XCuEioD6IdvjBxvvpcXZFhYdNLc2wCfzOPtNqJogf0xA5KQ=="],
+
+    "@ethereumjs/statemanager": ["@ethereumjs/statemanager@10.2.0", "", { "dependencies": { "@ethereumjs/binarytree": "^10.2.0", "@ethereumjs/common": "^10.2.0", "@ethereumjs/mpt": "^10.2.0", "@ethereumjs/rlp": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@js-sdsl/ordered-map": "4.4.2", "@noble/hashes": "^2.4.0", "debug": "4.4.3", "lru-cache": "11.0.2" } }, "sha512-QSkHICsJtx4QmfsE6L0hpioJjhMA/xKIwNhKBkzcG5BHxig0VLuhxEfzWRBxnvbW1ThzwC8JhBPhZZ4rakJWyQ=="],
+
+    "@ethereumjs/tx": ["@ethereumjs/tx@10.2.0", "", { "dependencies": { "@ethereumjs/common": "^10.2.0", "@ethereumjs/rlp": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@noble/curves": "^2.4.0", "@noble/hashes": "^2.4.0" } }, "sha512-FKlrPYOdf0gnJRj+z3mQEV86a1ctopDNfJTH1952N2ZqTUHJ7erOaYP/acKGmSxvCHlW7M/xqIt/fRcOF7JLjQ=="],
+
+    "@ethereumjs/util": ["@ethereumjs/util@10.2.0", "", { "dependencies": { "@ethereumjs/rlp": "^10.2.0", "@noble/curves": "^2.4.0", "@noble/hashes": "^2.4.0" } }, "sha512-o/WcmOirz3zKZhfKjt5t0iQ2GbvxTLF5AlHgXowaxzC34myMvX9fvTVjGD5hR/L2nWWKSqc+cREmk3ko1/EZVA=="],
+
+    "@ethereumjs/vm": ["@ethereumjs/vm@10.2.0", "", { "dependencies": { "@ethereumjs/block": "^10.2.0", "@ethereumjs/common": "^10.2.0", "@ethereumjs/evm": "^10.2.0", "@ethereumjs/mpt": "^10.2.0", "@ethereumjs/rlp": "^10.2.0", "@ethereumjs/statemanager": "^10.2.0", "@ethereumjs/tx": "^10.2.0", "@ethereumjs/util": "^10.2.0", "@noble/hashes": "^2.4.0", "debug": "4.4.3", "eventemitter3": "5.0.4" } }, "sha512-8alM2HW8ZYzY5X1cHiguoxg/W83OXXAgmoeg87SzmYTj3ISIiCJZCVu4ZZ4VNv6eD+HPr/YKM2xlxoEA2pwClg=="],
+
+    "@js-sdsl/ordered-map": ["@js-sdsl/ordered-map@4.4.2", "", {}, "sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw=="],
+
+    "@mychain/auth": ["@mychain/auth@vendor/mychain-auth-0.9.0.tgz", { "dependencies": { "@mychain/contracts": "0.9.0", "@mychain/protocol": "0.9.0", "viem": "^2.58.1" } }, "sha512-KrjA3E9o6r3IW8TKPG1x+X63EX4jJsRWFzyTgvlK9lHsaD8/AAgPPAqmrBhjTdM5GLatXx554IRS3wTZihNLYw=="],
+
+    "@mychain/bundle": ["@mychain/bundle@vendor/mychain-bundle-0.9.0.tgz", { "dependencies": { "@mychain/client": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/governance": "0.9.0", "@mychain/keygroup": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "viem": "^2.58.1" } }, "sha512-ShwOh0SWxprtWruxbM15DNyZHZgZSzRiPlvpvTWObDgeIruGjfe/XjDouRMR2awS/KRctbMrIr4NnB537+396A=="],
+
+    "@mychain/chain": ["@mychain/chain@vendor/mychain-chain-0.9.0.tgz", { "dependencies": { "@mychain/auth": "0.9.0", "@mychain/bundle": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/http": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-4S9hW4YhPE0cNTsT7muyKrraxoII/JOBozCNmt30HM/bVjCPzan3TnSUGQQQc+ISia+qDp3srefMSj1F2lnADA=="],
+
+    "@mychain/client": ["@mychain/client@vendor/mychain-client-0.9.0.tgz", { "dependencies": { "@mychain/signer": "0.9.0", "@mychain/stream": "0.9.0", "viem": "^2.58.1" } }, "sha512-DpSVesuF2cvf2Jv5s0jub8sH1cDTvrM/bMm4lfCSPBr/LaRjOBMMtX3PZmBjYOt1XXnqNzu10r3ihfFdJcaw9g=="],
+
+    "@mychain/compile": ["@mychain/compile@vendor/mychain-compile-0.9.0.tgz", { "dependencies": { "@noble/hashes": "^1.8.0", "solc": "0.8.38" } }, "sha512-lCAH7L9Vl22p5Bx+8C/IIDy9plj9sALlO+6kK0agj8KR1GaDvzvcOr35bslJ1BjF+2pZFDHlBi7Uo6cir4L8tg=="],
+
+    "@mychain/contacts": ["@mychain/contacts@vendor/mychain-contacts-0.9.0.tgz", { "dependencies": { "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/keygroup": "0.9.0", "@mychain/profile": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "viem": "^2.58.1" } }, "sha512-/absbO23S4xI6ad2XH6A8ELNmFIx4cvDzKpBXmNo4slSuxq1sUUenAjdl0RPDjAxoUOd/7A1r1/OkO9s7+U9Ww=="],
+
+    "@mychain/contracts": ["@mychain/contracts@vendor/mychain-contracts-0.9.0.tgz", { "dependencies": { "viem": "^2.58.1" } }, "sha512-sKLwDEioFmtztsU24c+PH+OQevNFRWPWAcSiruJm8zLMW2wf9ee77kq/AZN979dLQZskbSEcvfMEn3qzXMamXw=="],
+
+    "@mychain/daisy": ["@mychain/daisy@vendor/mychain-daisy-0.9.0.tgz", { "dependencies": { "@mychain/client": "0.9.0", "@mychain/compile": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/stream": "0.9.0", "viem": "^2.58.1" } }, "sha512-UkAwMzEQy4CJ2W1EcQYLqDPsIQHHZlwoN2yfcFyInEKTO9h9068n76+nDZG/+yJULb5xpvmirUe2+mZXoNvbuA=="],
+
+    "@mychain/dapp": ["@mychain/dapp@vendor/mychain-dapp-0.9.0.tgz", { "dependencies": { "@pritzlaff/nano-core": "0.7.1", "typebox": "^1.4.9" } }, "sha512-uYmD5nIs1TW05rsAg8uA5r9MRMX6UD68MUl1D2JE3o7WP3EUiOxe9LGgGPIP1Y2KGmA0ToXJfs6CtC6nWX+ABg=="],
+
+    "@mychain/evm": ["@mychain/evm@vendor/mychain-evm-0.9.0.tgz", { "dependencies": { "@mychain/contracts": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "revm-wasm": "0.3.1", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-d5TbXx9MiHTbJT9cI3tesBo/vOSF30A2icrmhQCNv9pewZ8cIlmRRRGIsomIHsHtwfQ3d356iwPzFUDPvR/Vgw=="],
+
+    "@mychain/governance": ["@mychain/governance@vendor/mychain-governance-0.9.0.tgz", { "dependencies": { "@mychain/client": "0.9.0", "viem": "^2.58.1" } }, "sha512-0T0tqaMAseLsM+d+FA2lZvnEs7aSBhE4583fE27mmVI50dFJzKVhy3E4uEwh5KBKy2It2/I9inVR4FKyWTITtg=="],
+
+    "@mychain/http": ["@mychain/http@vendor/mychain-http-0.9.0.tgz", { "dependencies": { "viem": "^2.58.1" } }, "sha512-nSeLgx7+WJiqPf5JZZsLLNeUT53hCAu26eH6wdgOMndfEWbhPeztOfYc8s8o/y/OoBMILzvenBzRydALGAMmbw=="],
+
+    "@mychain/keygroup": ["@mychain/keygroup@vendor/mychain-keygroup-0.9.0.tgz", { "dependencies": { "@mychain/client": "0.9.0", "@mychain/contracts": "0.9.0", "viem": "^2.58.1" } }, "sha512-L6vQRA7Fst+Ob76yq8fdjJzXehR5saLcV1szmyQLCh7Ym+9afDZZhe8x7hLJKG0TT2X8iSqnvGulyEoxduOyxg=="],
+
+    "@mychain/profile": ["@mychain/profile@vendor/mychain-profile-0.9.0.tgz", { "dependencies": { "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/http": "0.9.0", "@mychain/keygroup": "0.9.0", "viem": "^2.58.1" } }, "sha512-kDG8wa4GNozGgzYXcYJmr5aFnihViFjdP9Oe3i1sKrNe5oG5mIsybY9c5G/ezPTpxEjpdFLss5xjgzhRA2OEog=="],
+
+    "@mychain/projections": ["@mychain/projections@vendor/mychain-projections-0.9.0.tgz", { "dependencies": { "viem": "^2.58.1" } }, "sha512-IzXYvE704xDFfZEcbjWQlPEzP54Ebh3N51MRzgGuFhU5KIN4NS5B7rTaPZ5TpCyZ6Kkuke7X8imgsw9zGGxSWw=="],
+
+    "@mychain/protocol": ["@mychain/protocol@vendor/mychain-protocol-0.9.0.tgz", { "dependencies": { "@mychain/client": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/http": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@noble/hashes": "^1.8.0", "revm-wasm": "0.3.1", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-TS+wMzylQtP6hdfB41rLG/6wl3ik38gP9KHQFnc9UgIYR8RkS0vEoeWLJdOqa3bNXX/OBC9PKEkYyPOGLVSjRw=="],
+
+    "@mychain/sdk": ["@mychain/sdk@vendor/mychain-sdk-0.9.0.tgz", { "dependencies": { "@mychain/bundle": "0.9.0", "@mychain/chain": "0.9.0", "@mychain/client": "0.9.0", "@mychain/contacts": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/dapp": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/keygroup": "0.9.0", "@mychain/profile": "0.9.0", "@mychain/projections": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@mychain/sync": "0.9.0", "@mychain/wallet": "0.9.0", "@pritzlaff/nano-core": "0.7.1", "revm-wasm": "0.3.1", "typebox": "^1.4.9", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-7o+cqY4KlH2mw8Dy89Fb2sqqk/dTPEYD9bD2heyJAneKKWehK73Pl7Bb/RUI8eVkChu5iN91r1je0uOnFVlLjg=="],
+
+    "@mychain/signer": ["@mychain/signer@vendor/mychain-signer-0.9.0.tgz", { "peerDependencies": { "viem": "^2.58.1" } }, "sha512-oOkFVjutkhjb2eeMDQMM7FTUMLNABXj9N5kIXIpeauzQOt3CHs1BMM3b5YAEADikVi43dhM7Dtb9jtlYiBeUOQ=="],
+
+    "@mychain/store": ["@mychain/store@vendor/mychain-store-0.9.0.tgz", { "dependencies": { "@mychain/stream": "0.9.0", "sql.js": "^1.17.0", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-r/GLrIpjq2wfhW9BPPxft04fALD5bc8ywYPDnRnvx2ifirriVPLvXLXqMasBgvsZmiSvisftZhVTQXsjDu6fIA=="],
+
+    "@mychain/stream": ["@mychain/stream@vendor/mychain-stream-0.9.0.tgz", { "dependencies": { "viem": "^2.58.1" } }, "sha512-3OLVNB8ikUyQ5ul9COtOlEmRtGof8qEcptPsSE9B1ZFjrRe14bts/ImS8yvFpU/5/sAhnN922aZkeWpgx91wTg=="],
+
+    "@mychain/sync": ["@mychain/sync@vendor/mychain-sync-0.9.0.tgz", { "dependencies": { "@mychain/evm": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@noble/hashes": "^1.8.0", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-s+cHM69byjOpxFPW0TUP374lutHcSP9K8+4nvBx2cXhsZQ1yJbubXEhAUAamu52YhyxUWUKXcrMcwDZgeP0RVA=="],
+
+    "@mychain/wallet": ["@mychain/wallet@vendor/mychain-wallet-0.9.0.tgz", { "dependencies": { "@mychain/bundle": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@noble/curves": "1.9.1", "viem": "^2.58.1" } }, "sha512-EPvaE/0ghlJfKVbD/z4cSqYspWuYmGUOBtvdoJTXy25vjIZtEG+1Q93fXQHAdmnafgf6RtdXpspYYh9CZqhmAw=="],
+
+    "@noble/ciphers": ["@noble/ciphers@1.3.0", "", {}, "sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw=="],
+
+    "@noble/curves": ["@noble/curves@1.9.1", "", { "dependencies": { "@noble/hashes": "1.8.0" } }, "sha512-k11yZxZg+t+gWvBbIswW0yoJlu8cHOC7dhunwOzoWH/mXGBiYyR4YY6hAEK/3EUs4UpB8la1RfdRpeGsFHkWsA=="],
+
+    "@noble/hashes": ["@noble/hashes@1.8.0", "", {}, "sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A=="],
+
+    "@noble/post-quantum": ["@noble/post-quantum@0.4.1", "", { "dependencies": { "@noble/hashes": "1.8.0" } }, "sha512-TRXjvnY9jAFNWbxOx+pKt21BNsCEWKFjMbIKwdx9CQXBudDanpY20EfOcooV7DIsRS/+Mf8D8utpUPjfGrQ8fA=="],
+
+    "@pritzlaff/nano-core": ["@pritzlaff/nano-core@0.7.1", "", { "dependencies": { "@noble/hashes": "^1.8.0", "json-canonicalize": "^1.0.6" }, "peerDependencies": { "typebox": "^1.4.0" } }, "sha512-HM7euUqJ1FoMejEUjBXnVvBq67mOew9rgRObxnm5jy1CegYCU4dKaqOyV2FmwR+b5RZBCxgRSTsRBl4OcHf09w=="],
+
+    "@scure/base": ["@scure/base@1.2.6", "", {}, "sha512-g/nm5FgUa//MCj1gV09zTJTaM6KBAHqLN907YVQqf7zC49+DcO4B1so4ZX07Ef10Twr6nuqYEH9GEggFXA4Fmg=="],
+
+    "@scure/bip32": ["@scure/bip32@1.7.0", "", { "dependencies": { "@noble/curves": "~1.9.0", "@noble/hashes": "~1.8.0", "@scure/base": "~1.2.5" } }, "sha512-E4FFX/N3f4B80AKWp5dP6ow+flD1LQZo/w8UnLGYZO674jS6YnYeepycOOksv+vLPSpgN35wgKgy+ybfTb2SMw=="],
+
+    "@scure/bip39": ["@scure/bip39@1.6.0", "", { "dependencies": { "@noble/hashes": "~1.8.0", "@scure/base": "~1.2.5" } }, "sha512-+lF0BbLiJNwVlev4eKelw1WWLaiKXw7sSl8T6FvBlWkdX+94aGJ4o8XjUdlyhTCjd8c+B3KT3JfS8P0bLRNU6A=="],
+
+    "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+
+    "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
+
+    "abitype": ["abitype@1.2.3", "", { "peerDependencies": { "typescript": ">=5.0.4", "zod": "^3.22.0 || ^4.0.0" }, "optionalPeers": ["typescript", "zod"] }, "sha512-Ofer5QUnuUdTFsBRwARMoWKOH1ND5ehwYhJ3OJ/BQO+StkwQjHw0XyVh4vDttzHB7QOFhPHa/o413PJ82gU/Tg=="],
+
+    "bun-types": ["bun-types@1.4.5", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="],
+
+    "command-exists": ["command-exists@1.2.10", "", {}, "sha512-qPRJhebRvgRYPX/XKYl+s0Em7+uu6uoXC9t/FALyVpfKuuIOi+bQp2Pb4mm0rZEWSUAMTqwjun5pFHVObG7qKA=="],
+
+    "commander": ["commander@8.3.0", "", {}, "sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww=="],
+
+    "debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" } }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
+
+    "eip-1193": ["eip-1193@0.7.4", "", {}, "sha512-NYtXIpM8dwiMmeJjdRkCzIdpTXU7ANdeO4fW+SpZE3Pia4ljnfXCyY40TZrQ5iJtaUMcJ1aSUsKxtdh0iwFiyw=="],
+
+    "eventemitter3": ["eventemitter3@5.0.1", "", {}, "sha512-GWkBvjiSZK87ELrYOSESUYeVIc9mvLLf/nXalMOS5dYrgZq9o5OVkbZAVM06CVxYsCwH9BDZFPlQTlPA1j4ahA=="],
+
+    "follow-redirects": ["follow-redirects@1.16.3", "", {}, "sha512-toOSoqN6d51Wjf1aOFJYcoVv1aND9rj/CwjLU0Vz40oDuSpWDayCeKe4JpL5NL0WdFvoOOCI3BRo69HahjbR1A=="],
+
+    "isows": ["isows@1.0.7", "", { "peerDependencies": { "ws": "*" } }, "sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg=="],
+
+    "js-sha3": ["js-sha3@0.8.0", "", {}, "sha512-gF1cRrHhIzNfToc802P800N8PpXS+evLLXfsVpowqmAFR9uwbi89WvXg2QspOmXL8QL86J4T1EpFu+yUkwJY3Q=="],
+
+    "json-canonicalize": ["json-canonicalize@1.2.0", "", {}, "sha512-TTdjBvqrqJKSADlEsY5rWbx8/1tOrVlTR/aSLU8N2VSInCTffP0p+byYB8Es+OmL4ZOeEftjUdvV+eJeSzJC/Q=="],
+
+    "lru-cache": ["lru-cache@11.0.2", "", {}, "sha512-123qHRfJBmo2jXDbo/a5YOQrJoHF/GNQTLzQ5+IdK5pWpceK17yRc6ozlWd25FxvGKQbIUs91fDFkXmDHTKcyA=="],
+
+    "memorystream": ["memorystream@0.3.1", "", {}, "sha512-S3UwM3yj5mtUSEfP41UZmt/0SCoVYUcU1rkXv+BQ5Ig8ndL4sPoJNBUJERafdPb5jjHJGuMgytgKvKIf58XNBw=="],
+
+    "ms": ["ms@2.1.3", "", {}, "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="],
+
+    "ox": ["ox@0.16.9", "", { "dependencies": { "@adraffy/ens-normalize": "^1.11.0", "@noble/ciphers": "^1.3.0", "@noble/curves": "1.9.1", "@noble/hashes": "^1.8.0", "@noble/post-quantum": "0.4.1", "@scure/bip32": "^1.7.0", "@scure/bip39": "^1.6.0", "abitype": "^1.2.3", "eventemitter3": "5.0.1" }, "peerDependencies": { "fastslhdsa": "^0.1.0", "typescript": ">=5.4.0" }, "optionalPeers": ["fastslhdsa", "typescript"] }, "sha512-uJ2EawUnUfoa3D1asTyMX3Q2lxyY8yn43Vxq6Ch1c46OUrgpRdQt109so/uIDA6uXJbcUPnHjx2A7W22mMBT9g=="],
+
+    "playwright": ["playwright@1.65.1", "", { "dependencies": { "playwright-core": "1.65.1" }, "bin": { "playwright": "cli.js" } }, "sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw=="],
+
+    "playwright-core": ["playwright-core@1.65.1", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw=="],
+
+    "revm-wasm": ["revm-wasm@0.3.1", "", {}, "sha512-nUEcnoiojMSFhnGGdog3+VvJcnQZ5bbW3Shm8vycoj2E5gQlID0aSVT/Sj+DBxoWiVt2XYv4y6i2xLL2l177ow=="],
+
+    "semver": ["semver@5.7.3", "", { "bin": { "semver": "bin/semver" } }, "sha512-kM18BPOqTi0+TB68703/GJRpAML5Me+IDQsR1J26YB3EFKKNEyHIVZuWDX7+WKQB3tHwDwgk24BfhdpWUbytvQ=="],
+
+    "solc": ["solc@0.8.38", "", { "dependencies": { "command-exists": "^1.2.8", "commander": "^8.1.0", "follow-redirects": "^1.12.1", "js-sha3": "0.8.0", "memorystream": "^0.3.1", "semver": "^5.5.0", "tmp": "0.2.6" }, "bin": { "solcjs": "solc.js" } }, "sha512-DsDLa7uACQVVkE0DYNnUGC49b/yuCJ9ymWlcCEwmaJGcETPC6pTC+BXaRK9ADW8YVeMyxEKUtJsUwRAIG28jtQ=="],
+
+    "sql.js": ["sql.js@1.17.0", "", {}, "sha512-HNdo5+2eSTEm7iLcfXUd2mjZX3Oe+5mJ0uDgIpirS7gSLHhZIw9kWDWxNcDVeFGEIBxJlkgo525g0CZJoH8GgA=="],
+
+    "tmp": ["tmp@0.2.6", "", {}, "sha512-5sJPdPjfI5Kx+qbrDesxkglRBxW//g7hCsqspEjwkewGvBMGIKMOTKzLt1hFVJzyadba3lDUN20O9qhvbQUSTA=="],
+
+    "typebox": ["typebox@1.4.13", "", {}, "sha512-8yHx/kHpgzmk1hBFHGkx6ok2Ncsr2Y34Hm1jCxgVVw1ZsQvWT9x5bbRQN4u/YzD5qFTF9Bi64UlEEeaAljXsRQ=="],
+
+    "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
+
+    "undici-types": ["undici-types@8.14.1", "", {}, "sha512-yzyRonQ9qjBl2nyeY0t5/7K6j54Liqfi7zPRCn+GH1a+sIAUG+PMatjpIeKyZKgphmKmvtl5nX7xa3J6RJMqgQ=="],
+
+    "viem": ["viem@2.58.16", "", { "dependencies": { "@noble/curves": "1.9.1", "@noble/hashes": "1.8.0", "@scure/bip32": "1.7.0", "@scure/bip39": "1.6.0", "abitype": "1.2.3", "isows": "1.0.7", "ox": "0.16.9", "ws": "8.23.1" }, "peerDependencies": { "mppx": ">=0.17.0", "typescript": ">=5.0.4" }, "optionalPeers": ["mppx", "typescript"] }, "sha512-Fitjo4F1+8wCfT7N/Qd8tx9dPCXmaWJbGdN3vbdMnRgNhNZ4bhkypj5RtfsNfsAjByzr9ZvebOs24aXU+XqdAg=="],
+
+    "webevm": ["webevm@0.9.1", "", { "dependencies": { "@eip-1193/over-port": "^0.2.0", "@ethereumjs/block": "^10.1.2", "@ethereumjs/common": "^10.1.2", "@ethereumjs/evm": "^10.1.2", "@ethereumjs/mpt": "^10.1.2", "@ethereumjs/rlp": "^10.1.2", "@ethereumjs/statemanager": "^10.1.2", "@ethereumjs/tx": "^10.1.2", "@ethereumjs/util": "^10.1.2", "@ethereumjs/vm": "^10.1.2", "@noble/hashes": "^2.2.0", "revm-wasm": "^0.3.1" }, "peerDependencies": { "comlink": "^4.4.2" }, "optionalPeers": ["comlink"] }, "sha512-esC4SHLultXQ8Mc4GVUbO/wmn8Nz+DKDgXACfI3ZpedeO+K0EKojbV5rPFaECxGQTBnKgdGA1Ao9Ul7sOqcGDQ=="],
+
+    "ws": ["ws@8.23.1", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA=="],
+
+    "@ethereumjs/binarytree/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/block/@noble/curves": ["@noble/curves@2.5.2", "", { "dependencies": { "@noble/hashes": "2.5.1" } }, "sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ=="],
+
+    "@ethereumjs/block/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/common/eventemitter3": ["eventemitter3@5.0.4", "", {}, "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw=="],
+
+    "@ethereumjs/evm/@noble/curves": ["@noble/curves@2.5.2", "", { "dependencies": { "@noble/hashes": "2.5.1" } }, "sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ=="],
+
+    "@ethereumjs/evm/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/evm/eventemitter3": ["eventemitter3@5.0.4", "", {}, "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw=="],
+
+    "@ethereumjs/mpt/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/statemanager/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/tx/@noble/curves": ["@noble/curves@2.5.2", "", { "dependencies": { "@noble/hashes": "2.5.1" } }, "sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ=="],
+
+    "@ethereumjs/tx/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/util/@noble/curves": ["@noble/curves@2.5.2", "", { "dependencies": { "@noble/hashes": "2.5.1" } }, "sha512-3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ=="],
+
+    "@ethereumjs/util/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/vm/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+
+    "@ethereumjs/vm/eventemitter3": ["eventemitter3@5.0.4", "", {}, "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw=="],
+
+    "@types/node/undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+
+    "webevm/@noble/hashes": ["@noble/hashes@2.5.1", "", {}, "sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g=="],
+  }
+}

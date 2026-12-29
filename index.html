@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Access Lab · MyChain</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>MyChain <span>/</span> Access Lab</strong><button onclick="location.reload()">New sandbox</button></header>
+<main>
+  <h1>Counter permissions</h1>
+  <p id="status" role="status">Deploying Counter to a disposable browser chain…</p>
+  <div id="lab" hidden>
+    <div class="grid">
+      <section>
+        <h2>Signers <button id="new">+ Local key</button></h2>
+        <p>Select a key for the next action.</p>
+        <div id="keys"></div>
+        <div class="row"><select aria-label="Wallet" id="providers"></select><button id="connect" disabled>Connect ↗</button></div>
+      </section>
+      <div id="actions">
+        <section>
+          <h2>Counter <code id="contract"></code></h2>
+          <div class="row"><output id="count"></output><button id="increment" class="primary">Increment +1</button></div>
+          <p id="current"></p>
+        </section>
+        <section aria-labelledby="admin-title">
+          <h2 id="admin-title">Admins <code id="admin-group"></code></h2>
+          <p>Removing a member suspends sessions they approved. Adding them back can restore access.</p>
+          <div id="members"></div>
+          <div class="row">
+            <select id="candidate" aria-label="Key to add to Admins"></select>
+            <button id="grant" disabled>+ Grant admin</button>
+          </div>
+        </section>
+        <section>
+          <h2>Sessions <button id="approve">+ Approve session</button></h2>
+          <p>Grant a new key 15 minutes to call increment() on this Counter.</p>
+          <div id="sessions"></div>
+        </section>
+      </div>
+    </div>
+    <section>
+      <h2>Operations <button id="clear">Clear</button></h2>
+      <p>Expand a row to inspect requests and results. Anyone can read this disposable sandbox. The selected key signs writes.</p>
+      <div id="log"></div>
+    </section>
+    <footer>In memory · Reloading discards this chain and all local keys. <code id="chain"></code></footer>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
+</html>

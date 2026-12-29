@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f6;color:#172b28;font:15px/1.5 system-ui,sans-serif}
+header,h2,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{background:white;border-bottom:1px solid #dce4e0;padding:16px max(5%,(100% - 1080px)/2);font-size:20px}
+header span{color:#9bb6af;margin:0 7px}
+main{width:min(90%,1080px);margin:30px auto}
+h1{font-size:30px;letter-spacing:-.04em;margin:0}
+h2{font-size:18px;margin:0;min-height:36px}
+p,footer,small,code{color:#526a64;font-weight:400;overflow-wrap:anywhere}
+p{margin:6px 0 16px}
+footer,small,code{font-size:13px}
+.grid{display:grid;grid-template-columns:2fr 3fr;gap:18px}
+section{background:#fff;border:1px solid #dce4e0;border-radius:16px;padding:22px;margin-bottom:18px;min-width:0}
+button,select{background:white;font:600 14px system-ui;color:#095f51;border:1px solid #cddcd6;border-radius:9px;padding:9px 13px;cursor:pointer}
+button:hover,summary:hover{background:#eff7f3}
+button:disabled{opacity:.5;cursor:default}
+select{flex:1;min-width:0}
+.primary{background:#096958;color:white;padding:13px 19px}
+.primary:hover{background:#084f43}
+output{font-size:58px;font-weight:650;letter-spacing:-.05em}
+#keys,#members{margin-bottom:18px}
+#members code{display:block}
+.grid>div{min-width:0}
+.grid{align-items:start}
+.key{flex:1;text-align:left;border-color:transparent;display:grid;grid-template-columns:20px 1fr;align-items:center;color:inherit}
+.key[aria-pressed=true]{background:#e4f4ed;color:#08634e}
+.key[aria-pressed=true]:before{content:'›';grid-row:span 2;font-size:26px}
+.key>*{grid-column:2}
+#keys .row,#members .row,#sessions .row,summary{padding:9px 0;border-top:1px solid #e7edeb;flex-wrap:wrap}
+summary{cursor:pointer;justify-content:flex-start}
+summary:before{content:'›';color:#096958;font-weight:700}
+[open]>summary:before{transform:rotate(90deg)}
+summary small{margin-left:auto}
+pre{background:#f4f7f6;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 monospace}
+.error{color:#ad341c}
+@media(max-width:760px){.grid{display:block}section{padding:14px}header{font-size:16px}.row,h2{flex-wrap:wrap}button{padding:9px}main{margin-top:18px}}

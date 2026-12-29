@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "signers": [
+    {
+      "name": "welive.here",
+      "url": "https://welive.here/signer",
+      "sources": ["http://localhost:5396/signer"]
+    }
+  ],
+  "wallets": [
+    { "name": "MyChain Wallet", "url": "https://wallet.mychain.dev/" },
+    { "name": "Local wallet", "url": "http://localhost:5181/" }
+  ]
+}
