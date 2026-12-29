@@ -6,7 +6,19 @@
 <link rel="stylesheet" href="style.css">
 <header><strong>MyChain <span>/</span> Access Lab</strong><button onclick="location.reload()">New sandbox</button></header>
 <main>
-  <h1>Counter permissions</h1>
+  <div class="row intro">
+    <h1>Counter permissions</h1>
+    <span>In-memory sandbox · Use test keys only</span>
+  </div>
+  <details class="guide">
+    <summary>Try three experiments</summary>
+    <ol>
+      <li><strong>Switch signers.</strong> Create a local key and select it. Try to increment. The counter stays unchanged until the key has permission. <a href="signers.ts.txt" target="_blank" rel="noopener">Signer code ↗</a></li>
+      <li><strong>Change membership.</strong> Select the initial key and grant admin to the local key. Switch back to the local key and increment again. <a href="members.ts.txt" target="_blank" rel="noopener">KeyGroup code ↗</a></li>
+      <li><strong>Delegate one action.</strong> Approve a session as an admin. Select the session and increment. Return to the admin, revoke the session and retry with the session key. <a href="sessions.ts.txt" target="_blank" rel="noopener">Session code ↗</a></li>
+    </ol>
+    <p>Expand the entries in Operations to compare each request and its result. New sandbox resets the chain.</p>
+  </details>
   <p id="status" role="status">Deploying Counter to a disposable browser chain…</p>
   <div id="lab" hidden>
     <div class="grid">

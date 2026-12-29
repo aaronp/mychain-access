@@ -26,6 +26,18 @@ test('Pages project path serves wallet discovery, sessions and admin changes', a
     await page.goto(new URL(prefix, server.url).href)
     await page.locator('#providers option', { hasText: 'welive.here' }).waitFor({ state: 'attached' })
     expect(await page.locator('#connect').isEnabled()).toBe(true)
+    const guide = page.locator('.guide')
+    await guide.locator('summary').click()
+    const links = guide.getByRole('link')
+    expect(await links.count()).toBe(3)
+    for (const link of await links.all()) {
+      const url = new URL((await link.getAttribute('href'))!, page.url())
+      expect(url.href.startsWith(page.url())).toBe(true)
+      const source = await page.request.get(url.href)
+      expect(source.ok()).toBe(true)
+      expect(await source.text()).toBe(await Bun.file(join(import.meta.dir, url.pathname.slice(prefix.length, -4))).text())
+    }
+    await guide.locator('summary').click()
     const click = (name: RegExp) => page.getByRole('button', { name }).click()
     const group = page.getByRole('region', { name: /Admins/ })
     const candidate = group.getByLabel('Key to add to Admins')

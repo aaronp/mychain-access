@@ -34,3 +34,14 @@ summary small{margin-left:auto}
 pre{background:#f4f7f6;padding:14px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 monospace}
 .error{color:#ad341c}
 @media(max-width:760px){.grid{display:block}section{padding:14px}header{font-size:16px}.row,h2{flex-wrap:wrap}button{padding:9px}main{margin-top:18px}}
+
+.intro{flex-wrap:wrap;gap:4px 16px}
+.intro span{color:#526a64;font-size:13px}
+.guide{margin:8px 0}
+.guide summary,.guide a{color:#08634e;font-weight:600}
+.guide summary{width:fit-content}
+.guide[open]{background:white;border:1px solid #dce4e0;border-radius:14px;padding:14px 18px}
+.guide ol{padding-left:22px;max-width:82ch}
+.guide li+li{margin-top:10px}
+.guide a{white-space:nowrap}
+.guide p{margin-bottom:0}

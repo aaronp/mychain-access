@@ -2,6 +2,7 @@ import { join } from 'node:path'
 import { compileCounter } from './counter'
 
 const dir = import.meta.dir
+const examples = ['signers.ts', 'members.ts', 'sessions.ts']
 export async function build(out: string, entry = join(dir, 'main.ts')) {
   const code = await compileCounter()
   // revm-wasm uses ../wasm relative to the module. SQLite loads beside it.
@@ -13,6 +14,7 @@ export async function build(out: string, entry = join(dir, 'main.ts')) {
   })
   if (!result.success) throw new AggregateError(result.logs)
   for (const file of ['index.html', 'style.css', 'wallets.json']) await Bun.write(join(out, file), Bun.file(join(dir, file)))
+  for (const file of examples) await Bun.write(join(out, file + '.txt'), Bun.file(join(dir, file)))
   const wasm = async (to: string, name: string) =>
     Bun.write(to, Bun.file(Bun.resolveSync(name, dir)))
   await wasm(join(out, 'wasm/revm.wasm'), 'revm-wasm/revm.wasm')
@@ -35,7 +37,7 @@ export function staticSite(out: string, port: number, prefix = '/') {
     }
     if (!url.pathname.startsWith(prefix)) return new Response(null, { status: 404 })
     const path = url.pathname.slice(prefix.length - 1)
-    if (!['/', '/index.html', '/js/main.js', '/style.css', '/wallets.json', '/wasm/revm.wasm', '/js/sql-wasm-browser.wasm', '/js/sql-wasm.wasm'].includes(path))
+    if (![...examples.map(file => '/' + file + '.txt'), '/', '/index.html', '/js/main.js', '/style.css', '/wallets.json', '/wasm/revm.wasm', '/js/sql-wasm-browser.wasm', '/js/sql-wasm.wasm'].includes(path))
       return new Response(null, { status: 404 })
     return new Response(Bun.file(join(out, path === '/' ? 'index.html' : path)))
   } })

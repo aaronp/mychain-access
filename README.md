@@ -8,8 +8,8 @@ the sandbox. Use test wallets only. Local experiments work without a wallet or n
 In the standalone repository, use Bun 1.3.13.
 
 ```sh
-bun install --frozen-lockfile --ignore-scripts
-bun run dev
+make install
+make dev
 ```
 
 Open http://localhost:5197. For local HTTP, welive.here requires the literal hostname
@@ -33,11 +33,21 @@ The sandbox determines where the call runs. Binding a signer determines who send
 The contracts decide whether the signer can perform the action. See
 [the executable scenarios](scenario.test.ts) for delegation, revocation and removal.
 
-## Smallest working example
+## Run the experiments
 
-Run `bun members.ts` to try two signers without a browser.
-The [script](members.ts) uses public packages only. It creates a sandbox, binds
-the same actions to two accounts, then checks the membership after each write.
+Each command starts a fresh chain, exercises one capability and checks the result.
+Run all three with `make examples` in the standalone repository.
+
+| Command | Source | What to look for |
+| --- | --- | --- |
+| `make signers` | [Signer selection](signers.ts) | Switching keys retires the old selection without changing membership. |
+| `make members` | [KeyGroup](members.ts) | One admin adds another. The new admin can leave the group. |
+| `make sessions` | [Delegation](sessions.ts) | A session increments the Counter. It cannot grant admin or write after revocation. |
+
+In the browser, expand **Try three experiments** to follow the steps and open the
+same TypeScript files. [The sandbox](scenario.ts) binds the Counter and the two
+access contracts. [The wallet adapter](wallet.ts) captures the safe fields shown
+in Operations.
 
 ## Switch signers
 
@@ -95,24 +105,12 @@ Granting admin rights and approving a session are separate transactions.
 
 ## Checks and Pages
 
-Run these commands from the application directory.
+In the standalone repository, `make check` runs typechecking, scenario tests,
+examples and the build. `make verify` also runs the browser test. `make pages`
+adds archive verification and a frozen install. The default browser is Chrome.
 
-```sh
-bun run typecheck
-bun run test
-bun members.ts
-bun run build
-bun run e2e
-```
-
-The browser test uses local Chrome by default. For Playwright Chromium, run
-`bunx playwright install chromium` and `CI=true bun run e2e`. Set `ACCESS_DIST=dist`
-to test the exact build served under `/mychain-access/`.
-
-For standalone deployment select GitHub Actions as the Pages source. The workflow
-checks pull requests and deploys the tested `dist/` from the default branch.
-The repository includes the SDK package archives in `vendor/` and their relative
-paths in the lockfile. Only the site assets are uploaded.
+Run `make status` to inspect the local version and published tags. See the
+[release guide](RELEASING.md) for version bumps, Git publication and Pages setup.
 
 The platform maintains separate integration tests against the reference wallet
 and welive.here. They cover cancellation, denial, switching during approval and

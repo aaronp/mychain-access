@@ -5,7 +5,7 @@
   "scripts": {
     "build": "bun build.ts",
     "dev": "bun build.ts --serve",
-    "typecheck": "tsc --strict --skipLibCheck --noEmit --target esnext --module esnext --moduleResolution bundler --types bun main.ts members.ts build.ts scenario.test.ts pages.e2e.test.ts",
+    "typecheck": "tsc --strict --skipLibCheck --noEmit --target esnext --module esnext --moduleResolution bundler --types bun main.ts signers.ts members.ts sessions.ts build.ts scenario.test.ts pages.e2e.test.ts",
     "test": "bun test ./scenario.test.ts",
     "e2e": "bun test ./pages.e2e.test.ts"
   },
@@ -49,5 +49,6 @@
     "@mychain/sync": "file:vendor/mychain-sync-0.9.0-0740476137a645b0.tgz",
     "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
     "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz"
-  }
+  },
+  "version": "0.1.0"
 }
