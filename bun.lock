@@ -9,9 +9,9 @@
         "@mychain/contracts": "file:vendor/mychain-contracts-0.9.0-834dc23829dbc32f.tgz",
         "@mychain/daisy": "file:vendor/mychain-daisy-0.9.0-ed6bcfbe903865e1.tgz",
         "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0-cdc78a0e7ec044d6.tgz",
-        "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-59c3422307a4f010.tgz",
+        "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz",
         "@mychain/signer": "file:vendor/mychain-signer-0.9.0-f2e9c6f2fff1a6da.tgz",
-        "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-3e690c8262bc7823.tgz",
+        "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
         "revm-wasm": "0.3.1",
         "sql.js": "1.17.0",
         "viem": "^2.58.1",
@@ -40,12 +40,12 @@
     "@mychain/profile": "file:vendor/mychain-profile-0.9.0-53e8b69153ecb2df.tgz",
     "@mychain/projections": "file:vendor/mychain-projections-0.9.0-210731817165254b.tgz",
     "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0-cdc78a0e7ec044d6.tgz",
-    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-59c3422307a4f010.tgz",
+    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz",
     "@mychain/signer": "file:vendor/mychain-signer-0.9.0-f2e9c6f2fff1a6da.tgz",
     "@mychain/store": "file:vendor/mychain-store-0.9.0-f265b010891c0da8.tgz",
     "@mychain/stream": "file:vendor/mychain-stream-0.9.0-6a09e2dab106822e.tgz",
     "@mychain/sync": "file:vendor/mychain-sync-0.9.0-0740476137a645b0.tgz",
-    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-3e690c8262bc7823.tgz",
+    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
   },
   "packages": {
     "@adraffy/ens-normalize": ["@adraffy/ens-normalize@1.11.1", "", {}, "sha512-nhCBV3quEgesuf7c7KYfperqSS14T8bYuvJ8PcLJp6znkZpFc0AuW4qBtr8eKVyPPe/8RSr7sglCWPU5eaxwKQ=="],
@@ -106,7 +106,7 @@
 
     "@mychain/protocol": ["@mychain/protocol@vendor/mychain-protocol-0.9.0-cdc78a0e7ec044d6.tgz", { "dependencies": { "@mychain/client": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/http": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@noble/hashes": "^1.8.0", "revm-wasm": "0.3.1", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-TS+wMzylQtP6hdfB41rLG/6wl3ik38gP9KHQFnc9UgIYR8RkS0vEoeWLJdOqa3bNXX/OBC9PKEkYyPOGLVSjRw=="],
 
-    "@mychain/sdk": ["@mychain/sdk@vendor/mychain-sdk-0.9.0-59c3422307a4f010.tgz", { "dependencies": { "@mychain/bundle": "0.9.0", "@mychain/chain": "0.9.0", "@mychain/client": "0.9.0", "@mychain/contacts": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/dapp": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/keygroup": "0.9.0", "@mychain/profile": "0.9.0", "@mychain/projections": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@mychain/sync": "0.9.0", "@mychain/wallet": "0.9.0", "@pritzlaff/nano-core": "0.7.1", "revm-wasm": "0.3.1", "typebox": "^1.4.9", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-7o+cqY4KlH2mw8Dy89Fb2sqqk/dTPEYD9bD2heyJAneKKWehK73Pl7Bb/RUI8eVkChu5iN91r1je0uOnFVlLjg=="],
+    "@mychain/sdk": ["@mychain/sdk@vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz", { "dependencies": { "@mychain/bundle": "0.9.0", "@mychain/chain": "0.9.0", "@mychain/client": "0.9.0", "@mychain/contacts": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/dapp": "0.9.0", "@mychain/evm": "0.9.0", "@mychain/keygroup": "0.9.0", "@mychain/profile": "0.9.0", "@mychain/projections": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@mychain/sync": "0.9.0", "@mychain/wallet": "0.9.0", "@pritzlaff/nano-core": "0.7.1", "revm-wasm": "0.3.1", "typebox": "^1.4.9", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-7o+cqY4KlH2mw8Dy89Fb2sqqk/dTPEYD9bD2heyJAneKKWehK73Pl7Bb/RUI8eVkChu5iN91r1je0uOnFVlLjg=="],
 
     "@mychain/signer": ["@mychain/signer@vendor/mychain-signer-0.9.0-f2e9c6f2fff1a6da.tgz", { "peerDependencies": { "viem": "^2.58.1" } }, "sha512-oOkFVjutkhjb2eeMDQMM7FTUMLNABXj9N5kIXIpeauzQOt3CHs1BMM3b5YAEADikVi43dhM7Dtb9jtlYiBeUOQ=="],
 
@@ -116,7 +116,7 @@
 
     "@mychain/sync": ["@mychain/sync@vendor/mychain-sync-0.9.0-0740476137a645b0.tgz", { "dependencies": { "@mychain/evm": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/store": "0.9.0", "@mychain/stream": "0.9.0", "@noble/hashes": "^1.8.0", "viem": "^2.58.1", "webevm": "0.9.1" } }, "sha512-s+cHM69byjOpxFPW0TUP374lutHcSP9K8+4nvBx2cXhsZQ1yJbubXEhAUAamu52YhyxUWUKXcrMcwDZgeP0RVA=="],
 
-    "@mychain/wallet": ["@mychain/wallet@vendor/mychain-wallet-0.9.0-3e690c8262bc7823.tgz", { "dependencies": { "@mychain/bundle": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@noble/curves": "1.9.1", "viem": "^2.58.1" } }, "sha512-Smgz5QTrAz+Fy2A65hIO8x9/jf/sGeXIdyjLSp6NOEzQlJV48Z5kRk4zB18ExVEbTab5DulN2yQqlQNii5CBOQ=="],
+    "@mychain/wallet": ["@mychain/wallet@vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz", { "dependencies": { "@mychain/bundle": "0.9.0", "@mychain/contracts": "0.9.0", "@mychain/daisy": "0.9.0", "@mychain/protocol": "0.9.0", "@mychain/signer": "0.9.0", "@noble/curves": "1.9.1", "viem": "^2.58.1" } }, "sha512-Smgz5QTrAz+Fy2A65hIO8x9/jf/sGeXIdyjLSp6NOEzQlJV48Z5kRk4zB18ExVEbTab5DulN2yQqlQNii5CBOQ=="],
 
     "@noble/ciphers": ["@noble/ciphers@1.3.0", "", {}, "sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw=="],
 

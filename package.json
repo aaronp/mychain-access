@@ -14,9 +14,9 @@
     "@mychain/contracts": "file:vendor/mychain-contracts-0.9.0-834dc23829dbc32f.tgz",
     "@mychain/daisy": "file:vendor/mychain-daisy-0.9.0-ed6bcfbe903865e1.tgz",
     "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0-cdc78a0e7ec044d6.tgz",
-    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-59c3422307a4f010.tgz",
+    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz",
     "@mychain/signer": "file:vendor/mychain-signer-0.9.0-f2e9c6f2fff1a6da.tgz",
-    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-3e690c8262bc7823.tgz",
+    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
     "revm-wasm": "0.3.1",
     "sql.js": "1.17.0",
     "viem": "^2.58.1"
@@ -47,7 +47,7 @@
     "@mychain/auth": "file:vendor/mychain-auth-0.9.0-8c493874221e29e1.tgz",
     "@mychain/chain": "file:vendor/mychain-chain-0.9.0-aca5d9a4c9ebcb50.tgz",
     "@mychain/sync": "file:vendor/mychain-sync-0.9.0-0740476137a645b0.tgz",
-    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-3e690c8262bc7823.tgz",
-    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-59c3422307a4f010.tgz"
+    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
+    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz"
   }
 }

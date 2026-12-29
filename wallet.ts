@@ -1,6 +1,5 @@
 import { MyChain } from '@mychain/sdk/auth'
-import { createWallets, withSigningWallet } from '@mychain/wallet'
-import type { Wallet } from '@mychain/signer'
+import { type GrantIssuer, withSigningWallet } from '@mychain/wallet'
 import type { Address, Hex } from 'viem'
 import { walletSender } from '@mychain/sdk'
 import type { sandbox } from './scenario'
@@ -12,8 +11,8 @@ type Provider = Awaited<ReturnType<typeof providers>>[number]
 type Observe = (event: string, details: object) => void
 
 // Observe the typed wallet boundary. Exclude signed bytes, request bodies and grant tokens.
-function inspect(wallet: Wallet, log: Observe): Wallet {
-  return { ...wallet, async grant(request) {
+function inspect(wallet: GrantIssuer, log: Observe): GrantIssuer {
+  return { async grant(request) {
     log('Grant request', request)
     const grant = await wallet.grant(request)
     log('Grant approved', { address: grant.key.address, scope: grant.scope, mode: grant.mode })
@@ -48,8 +47,6 @@ export async function useWallet(provider: Provider, address: Address, chain: Cha
     bindWallet(wallet, provider, address, chain, purpose, log, signal).send(to, data), signal)
 }
 
-export function bindWallet(wallet: Wallet, provider: Provider, address: Address, chain: Chain, purpose: string, log: Observe, signal?: AbortSignal) {
-  const wallets = createWallets()
-  wallets.register(provider.url, inspect(wallet, log))
-  return walletSender(chain, wallets, { walletId: provider.url, key: address, purpose, signal })
+export function bindWallet(wallet: GrantIssuer, provider: Provider, address: Address, chain: Chain, purpose: string, log: Observe, signal?: AbortSignal) {
+  return walletSender(chain, inspect(wallet, log), { walletId: provider.url, key: address, purpose, signal })
 }
