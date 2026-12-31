@@ -10,13 +10,13 @@
     "e2e": "bun test ./pages.e2e.test.ts"
   },
   "dependencies": {
-    "@mychain/bundle": "file:vendor/mychain-bundle-0.9.0-e4edb1aa49889203.tgz",
-    "@mychain/contracts": "file:vendor/mychain-contracts-0.9.0-834dc23829dbc32f.tgz",
-    "@mychain/daisy": "file:vendor/mychain-daisy-0.9.0-ed6bcfbe903865e1.tgz",
-    "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0-cdc78a0e7ec044d6.tgz",
-    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz",
-    "@mychain/signer": "file:vendor/mychain-signer-0.9.0-f2e9c6f2fff1a6da.tgz",
-    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
+    "@mychain/bundle": "0.9.1",
+    "@mychain/contracts": "0.9.1",
+    "@mychain/daisy": "0.9.1",
+    "@mychain/protocol": "0.9.1",
+    "@mychain/sdk": "0.9.1",
+    "@mychain/signer": "0.9.1",
+    "@mychain/wallet": "0.9.1",
     "revm-wasm": "0.3.1",
     "sql.js": "1.17.0",
     "viem": "^2.58.1"
@@ -25,30 +25,6 @@
     "@types/bun": "1.4.5",
     "playwright": "1.65.1",
     "typescript": "5.9.3"
-  },
-  "overrides": {
-    "@mychain/stream": "file:vendor/mychain-stream-0.9.0-6a09e2dab106822e.tgz",
-    "@mychain/projections": "file:vendor/mychain-projections-0.9.0-210731817165254b.tgz",
-    "@mychain/http": "file:vendor/mychain-http-0.9.0-6bae1eef64a03e5a.tgz",
-    "@mychain/contracts": "file:vendor/mychain-contracts-0.9.0-834dc23829dbc32f.tgz",
-    "@mychain/store": "file:vendor/mychain-store-0.9.0-f265b010891c0da8.tgz",
-    "@mychain/compile": "file:vendor/mychain-compile-0.9.0-d4078eb38ec1a90d.tgz",
-    "@mychain/signer": "file:vendor/mychain-signer-0.9.0-f2e9c6f2fff1a6da.tgz",
-    "@mychain/client": "file:vendor/mychain-client-0.9.0-8936e1709d1fd849.tgz",
-    "@mychain/dapp": "file:vendor/mychain-dapp-0.9.0-e09b46b6a2e96efa.tgz",
-    "@mychain/evm": "file:vendor/mychain-evm-0.9.0-5735c5a19a54eeb6.tgz",
-    "@mychain/protocol": "file:vendor/mychain-protocol-0.9.0-cdc78a0e7ec044d6.tgz",
-    "@mychain/daisy": "file:vendor/mychain-daisy-0.9.0-ed6bcfbe903865e1.tgz",
-    "@mychain/keygroup": "file:vendor/mychain-keygroup-0.9.0-b4b378aafae17c93.tgz",
-    "@mychain/profile": "file:vendor/mychain-profile-0.9.0-53e8b69153ecb2df.tgz",
-    "@mychain/contacts": "file:vendor/mychain-contacts-0.9.0-2cd16f69f488f89f.tgz",
-    "@mychain/governance": "file:vendor/mychain-governance-0.9.0-7b69290c84b9a919.tgz",
-    "@mychain/bundle": "file:vendor/mychain-bundle-0.9.0-e4edb1aa49889203.tgz",
-    "@mychain/auth": "file:vendor/mychain-auth-0.9.0-8c493874221e29e1.tgz",
-    "@mychain/chain": "file:vendor/mychain-chain-0.9.0-aca5d9a4c9ebcb50.tgz",
-    "@mychain/sync": "file:vendor/mychain-sync-0.9.0-0740476137a645b0.tgz",
-    "@mychain/wallet": "file:vendor/mychain-wallet-0.9.0-d0f8b0cadc7b7543.tgz",
-    "@mychain/sdk": "file:vendor/mychain-sdk-0.9.0-f0d7bbb5a5caed74.tgz"
   },
   "version": "0.1.0"
 }

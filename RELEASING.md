@@ -6,15 +6,15 @@ Set `OFFLINE=1` to skip remote tag discovery.
 
 ## Check a candidate
 
-Run `make pages` from the repository root. This verifies the SDK archive names and
-hashes, installs from the frozen lockfile, typechecks, runs the tests and examples,
+Run `make pages` from the repository root. This checks for registry dependencies, installs from the frozen lockfile, typechecks, runs the tests and examples,
 builds the site and exercises that build under `/mychain-access/`. The browser test
 uses local Chrome. For Chromium run `make install`, `bunx playwright install chromium`
 and `CI=true make pages`.
 
-The platform supplies the SDK and wallet archives. When refreshing them, commit
-the changed archives, package.json and bun.lock together. Keep the app version and
-Git history in this repository.
+Use published MyChain versions in package.json. Commit the accompanying
+bun.lock. Pages rejects local overrides and vendored SDK archives.
+A candidate package test in the platform can pass before the registry has
+the same APIs. Confirm the registry-only build passes before releasing.
 
 ## Release a version
 

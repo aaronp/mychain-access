@@ -1,6 +1,10 @@
-import { expect, test } from 'bun:test'
+import { expect, setSystemTime, test } from 'bun:test'
 import { newKey } from '@mychain/signer'
-import { sandbox } from './scenario'
+import { MyChain } from '@mychain/sdk/local'
+import { prepare } from '@mychain/sdk'
+import { toFunctionSelector } from 'viem'
+import abi from './Counter.sol.abi'
+import { installScenario, sandbox } from './scenario'
 import { compileCounter } from './counter'
 
 test('a scoped signer can increment until revoked and cannot add admins', async () => {
@@ -77,3 +81,48 @@ test('the initial admin can step down, lose write access and rejoin', async () =
     expect((await lab.snapshot()).count).toBe(2n)
   } finally { await lab.close() }
 })
+
+test('only the granted Counter and selector accept the session while its authority lasts', async () => {
+  const admin = newKey(), approver = newKey(), key = newKey(), other = newKey()
+  const bytecode = await compileCounter()
+  const chain = await MyChain.sandbox({ admin })
+  try {
+    const lab = await installScenario(chain, admin, bytecode)
+    const second = await chain.deployArtifact({ name: 'Counter', abi: abi.Counter, bytecode })
+    const secondCall = prepare(second).increment()
+    const owner = lab.as(admin), session = lab.as(key)
+    const site = 'https://lab.test'
+    const expiry = Math.floor(Date.now() / 1000) + 600
+    await owner.addAdmin(approver.address)
+    const grant = () => lab.as(approver).approve(key.address, site, expiry)
+    await grant()
+    await session.increment()
+    await session.increment()
+    async function denied(active = false) {
+      const before = await lab.snapshot()
+      expect(before.count).toBe(2n)
+      expect(before.sessions[0]?.canIncrement).toBe(active)
+      if (!active) await expect(session.increment()).rejects.toThrow()
+      await expect(session.addAdmin(other.address)).rejects.toThrow()
+      await expect(session.removeAdmin(admin.address)).rejects.toThrow()
+      await expect(session.approve(other.address, site, expiry + 600)).rejects.toThrow()
+      await expect(chain.sender(key).send(lab.increment.to, toFunctionSelector('count()'))).rejects.toThrow()
+      await expect(chain.sender(key).send(secondCall.to, secondCall.data)).rejects.toThrow()
+      expect(await second.count()).toMatchObject({ value: 0n })
+      expect(await lab.snapshot()).toEqual(before)
+    }
+    await denied(true)
+    await owner.removeAdmin(approver.address)
+    await denied()
+    await owner.addAdmin(approver.address)
+    await owner.revoke(key.address)
+    await denied()
+    await grant()
+    expect((await lab.snapshot()).sessions[0]?.canIncrement).toBe(true)
+    setSystemTime((expiry + 1) * 1000)
+    await denied()
+  } finally {
+    setSystemTime()
+    await chain.close()
+  }
+}, 30_000)

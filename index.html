@@ -10,16 +10,22 @@
     <h1>Counter permissions</h1>
     <span>In-memory sandbox · Use test keys only</span>
   </div>
-  <details class="guide">
-    <summary>Try three experiments</summary>
-    <ol>
-      <li><strong>Switch signers.</strong> Create a local key and select it. Try to increment. The counter stays unchanged until the key has permission. <a href="signers.ts.txt" target="_blank" rel="noopener">Signer code ↗</a></li>
-      <li><strong>Change membership.</strong> Select the initial key and grant admin to the local key. Switch back to the local key and increment again. <a href="members.ts.txt" target="_blank" rel="noopener">KeyGroup code ↗</a></li>
-      <li><strong>Delegate one action.</strong> Approve a session as an admin. Select the session and increment. Return to the admin, revoke the session and retry with the session key. <a href="sessions.ts.txt" target="_blank" rel="noopener">Session code ↗</a></li>
-    </ol>
-    <p>Expand the entries in Operations to compare each request and its result. New sandbox resets the chain.</p>
-  </details>
-  <p id="status" role="status">Deploying Counter to a disposable browser chain…</p>
+  <section class="guide" aria-label="Wallet tutorials">
+    <div role="group" aria-label="Choose a workflow">
+      <button aria-controls="identity-guide" aria-pressed="true">1. Public key</button>
+      <button aria-controls="access-guide" aria-pressed="false">2. Contract access</button>
+      <button aria-controls="sign-guide" aria-pressed="false">3. Transaction</button>
+      <button aria-controls="session-guide" aria-pressed="false">4. Session</button>
+    </div>
+    <p id="identity-guide">Choose a test wallet and click <strong>Connect</strong>. Review the public key in Operations. The chevron marks the active signer. Connecting leaves it in place and grants no admin access. <a href="signers.ts.txt" target="_blank" rel="noopener">Signer code ↗</a></p>
+    <p id="access-guide" hidden>Choose MyChain Wallet or Local wallet and click <strong>Request count()</strong>. Choose a chain and review the request. Approve to see its URI, granted methods and count, or deny and inspect the response in Operations. This Counter lives on the wallet’s chain. <a href="wallet.ts.txt" target="_blank" rel="noopener">Wallet code ↗</a></p>
+    <p id="sign-guide" hidden>With the initial key selected, grant admin to a connected wallet. Select its key and click <strong>Increment +1</strong>. Deny once and check the count, then approve. Expand the transaction in Operations to compare the sender and receipt. <a href="members.ts.txt" target="_blank" rel="noopener">KeyGroup code ↗</a></p>
+    <p id="session-guide" hidden>As an admin, click <strong>Approve session</strong>. Select the session and increment twice without wallet prompts. Try approving another session and check the refusal. Return to the approving key, revoke the session, then retry with the session key. <a href="sessions.ts.txt" target="_blank" rel="noopener">Session code ↗</a></p>
+  </section>
+  <div class="row feedback">
+    <p id="status" role="status">Deploying Counter to a disposable browser chain…</p>
+    <button id="inspect" hidden>Inspect latest ↓</button>
+  </div>
   <div id="lab" hidden>
     <div class="grid">
       <section>
@@ -27,6 +33,12 @@
         <p>Select a key for the next action.</p>
         <div id="keys"></div>
         <div class="row"><select aria-label="Wallet" id="providers"></select><button id="connect" disabled>Connect ↗</button></div>
+        <div id="resource">
+          <h3>Wallet Counter</h3>
+          <p id="scope"></p>
+          <button id="request" disabled>Request count() ↗</button>
+          <div id="answer" aria-live="polite"></div>
+        </div>
       </section>
       <div id="actions">
         <section>

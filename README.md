@@ -13,7 +13,10 @@ make dev
 ```
 
 Open http://localhost:5197. For local HTTP, welive.here requires the literal hostname
-`localhost`. The platform checkout also supports `make access-lab` from its root.
+`localhost`. Run `make access-lab` in either checkout. From the platform root this
+serves `examples/access-lab` with workspace sources. Use
+`make -C workspace/access access-lab` for the separate checkout and its
+locked registry packages.
 
 ## How signing works
 
@@ -44,10 +47,29 @@ Run all three with `make examples` in the standalone repository.
 | `make members` | [KeyGroup](members.ts) | One admin adds another. The new admin can leave the group. |
 | `make sessions` | [Delegation](sessions.ts) | A session increments the Counter. It cannot grant admin or write after revocation. |
 
-In the browser, expand **Try three experiments** to follow the steps and open the
-same TypeScript files. [The sandbox](scenario.ts) binds the Counter and the two
-access contracts. [The wallet adapter](wallet.ts) captures the safe fields shown
-in Operations.
+## Four browser workflows
+
+Use the numbered guides above the sandbox. Each links to TypeScript source.
+Choose **Inspect latest** to open the most recent operation.
+For a local full wallet, run `make wallet` in the platform checkout and select
+**Local wallet**. The welive.here signer supports key sharing and signing.
+
+1. **Public key.** Connect and inspect the identity request and response in
+   Operations. A full wallet signs in. A signer can disclose a public key
+   without proving control. Neither action changes the sandbox signer or admins.
+2. **Contract access.** Request `count()` from a full wallet. Deny once, then
+   approve on a test chain. The wallet can deploy a separate Counter. Inspect
+   its chain URI, address and method in Operations. The Lab asks for five minutes
+   with a fresh in-memory key, reads once and closes the transport. Closing
+   the connection leaves any on-chain grant in place until expiry or revocation.
+3. **Transaction.** Give the wallet admin rights with the initial key, select
+   the wallet and increment. Compare a denial with an approved transaction.
+   Only a mined transaction changes the sandbox count.
+4. **Session.** Approve a short-lived key and switch to it. Increment twice,
+   try to grant admin, then revoke as the approver and retry the increment.
+
+[The sandbox](scenario.ts) binds the Counter and the two access contracts.
+[The wallet adapter](wallet.ts) captures the fields shown in Operations.
 
 ## Switch signers
 
@@ -107,7 +129,7 @@ Granting admin rights and approving a session are separate transactions.
 
 In the standalone repository, `make check` runs typechecking, scenario tests,
 examples and the build. `make verify` also runs the browser test. `make pages`
-adds archive verification and a frozen install. The default browser is Chrome.
+checks registry dependencies and a frozen install. The default browser is Chrome.
 
 Run `make status` to inspect the local version and published tags. See the
 [release guide](RELEASING.md) for version bumps, Git publication and Pages setup.

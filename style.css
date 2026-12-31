@@ -37,11 +37,18 @@ pre{background:#f4f7f6;padding:14px;border-radius:10px;white-space:pre-wrap;over
 
 .intro{flex-wrap:wrap;gap:4px 16px}
 .intro span{color:#526a64;font-size:13px}
-.guide{margin:8px 0}
-.guide summary,.guide a{color:#08634e;font-weight:600}
-.guide summary{width:fit-content}
-.guide[open]{background:white;border:1px solid #dce4e0;border-radius:14px;padding:14px 18px}
-.guide ol{padding-left:22px;max-width:82ch}
-.guide li+li{margin-top:10px}
-.guide a{white-space:nowrap}
-.guide p{margin-bottom:0}
+.feedback{margin:0 0 14px;flex-wrap:wrap;gap:4px 12px}
+.feedback p{margin:0;flex:1 1 260px;min-width:0}
+#inspect{border:0;background:transparent;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+#log details{scroll-margin-top:16px}
+.guide{margin:14px 0;padding:14px 18px}
+.guide [role=group]{display:flex;flex-wrap:wrap;gap:5px}
+.guide button{border:0;color:#526a64}
+.guide button[aria-pressed=true]{background:#e4f4ed;color:#085948}
+.guide p{margin:10px 0 0;font-size:14px}
+.guide a{color:#08634e;white-space:nowrap}
+#resource{border-top:1px solid #dce4e0;margin-top:20px}
+#resource h3{font-size:16px;margin:16px 0 0}
+#resource p{font-size:14px;margin-bottom:12px}
+#answer code,#answer strong{display:block;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:520px){.guide [role=group]{display:grid;grid-template-columns:1fr 1fr}.guide button{text-align:left;font-size:13px;padding:8px 4px}}

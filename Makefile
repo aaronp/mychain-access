@@ -2,6 +2,9 @@
 READY_SCRIPT := ready.ts
 include release.mk
 
+.PHONY: access-lab
+access-lab: dev
+
 .PHONY: check typecheck examples signers members sessions e2e pages
 typecheck:
 	bun run typecheck

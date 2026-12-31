@@ -2,7 +2,7 @@ import { newKey } from '@mychain/signer'
 import type { Address, Hex, LocalAccount } from 'viem'
 import { createSenderSelection } from '@mychain/wallet'
 import { sandbox } from './scenario'
-import { providers, identify, useWallet } from './wallet'
+import { providers, identify, readCounter, useWallet } from './wallet'
 declare const COUNTER_BYTECODE: Hex
 const initial = newKey()
 const lab = await sandbox(initial, COUNTER_BYTECODE).catch(error => {
@@ -47,6 +47,7 @@ function record(title: string, signer: string) {
   summary.append(element('small', signer))
   row.append(summary)
   get('log').prepend(row)
+  get('inspect').hidden = false
   return (name: string, data: object) => {
     if (name === 'Error') summary.classList.add('error')
     const json = JSON.stringify(data, (_, value) => typeof value === 'bigint' ? value.toString() : value, 2)
@@ -57,11 +58,11 @@ function status(text: string, failed = false) {
   get('status').textContent = text
   get('status').classList.toggle('error', failed)
 }
-async function run(title: string, task: (log: ReturnType<typeof record>) => Promise<void>) {
+async function run(title: string, task: (log: ReturnType<typeof record>) => Promise<void>, provider?: Provider) {
   if (operation) return
-  const log = record(title, active.key.name)
+  const log = record(title, provider?.name ?? active.key.name)
   operation = { title, log }
-  const controls = get('lab').querySelectorAll<HTMLElement>('#actions, #new, #providers, #connect, #clear')
+  const controls = get('lab').querySelectorAll<HTMLElement>('#actions, #new, #providers, #connect, #request, #clear')
   controls.forEach(control => control.inert = true)
   status(title + '…')
   try {
@@ -182,7 +183,17 @@ get('new').onclick = () => {
   keys.push({ name: 'Local key ' + next++, account, address: account.address })
   render()
 }
-get('clear').onclick = () => get('log').replaceChildren()
+get('inspect').onclick = () => {
+  const latest = get('log').querySelector('details')
+  if (!latest) return
+  latest.open = true
+  latest.querySelector('summary')?.focus()
+  latest.scrollIntoView({ block: 'start' })
+}
+get('clear').onclick = () => {
+  get('log').replaceChildren()
+  get('inspect').hidden = true
+}
 get('chain').textContent = lab.id
 get('contract').textContent = short(lab.increment.to)
 get('contract').title = lab.increment.to
@@ -194,14 +205,39 @@ render()
 get('lab').hidden = false
 status('Sandbox ready. Increment directly or approve a session and select its key.')
 setInterval(renderSessions, 60_000)
+const steps = document.querySelectorAll<HTMLButtonElement>('.guide button')
+for (const step of steps) step.onclick = () => {
+  for (const item of steps) {
+    item.setAttribute('aria-pressed', String(item === step))
+    get(item.getAttribute('aria-controls')!).hidden = item !== step
+  }
+}
 const list = get('providers') as HTMLSelectElement
 providers().then(options => {
   for (const provider of options) list.add(new Option(provider.name, provider.url))
   const connect = get('connect') as HTMLButtonElement
   connect.disabled = !options.length
-  connect.onclick = () => run('Connect ' + list.selectedOptions[0]!.text, async log => {
-    const provider = options[list.selectedIndex]!
-    const address = await identify(provider, lab.id, log)
-    if (!keys.some(key => key.address === address)) keys.push({ name: provider.name, provider, address })
-  })
+  const request = get('request') as HTMLButtonElement
+  const answer = get('answer')
+  function changeProvider() {
+    const provider = options[list.selectedIndex]
+    answer.replaceChildren()
+    request.disabled = !provider?.signIn
+    get('scope').textContent = provider?.signIn
+      ? 'Ask for count() for five minutes with a fresh key. Approval may deploy a Counter on the chosen chain.'
+      : 'This signer only shares keys and signs. Choose a full wallet to request a contract.'
+    if (!provider) return
+    connect.onclick = () => run('Connect ' + provider.name, async log => {
+      const address = await identify(provider, lab.id, log)
+      if (!keys.some(key => key.address === address)) keys.push({ name: provider.name, provider, address })
+    }, provider)
+    request.onclick = () => run('Request count() from ' + provider.name, async log => {
+      answer.replaceChildren()
+      const result = await readCounter(provider, log)
+      answer.append(element('strong', 'Wallet count · ' + result.value), element('code', result.uri),
+        element('code', 'Counter · ' + result.address))
+    }, provider)
+  }
+  list.onchange = changeProvider
+  changeProvider()
 }).catch(() => list.add(new Option('Wallet directory unavailable')))

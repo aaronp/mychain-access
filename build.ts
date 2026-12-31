@@ -1,16 +1,16 @@
 import { join } from 'node:path'
-import { compileCounter } from './counter'
+import { counterArtifact } from './counter'
 
 const dir = import.meta.dir
-const examples = ['signers.ts', 'members.ts', 'sessions.ts']
+const examples = ['signers.ts', 'wallet.ts', 'members.ts', 'sessions.ts']
 export async function build(out: string, entry = join(dir, 'main.ts')) {
-  const code = await compileCounter()
+  const artifact = await counterArtifact()
   // revm-wasm uses ../wasm relative to the module. SQLite loads beside it.
   const modules = entry === join(dir, 'main.ts') ? join(out, 'js') : out
   const result = await Bun.build({
     entrypoints: [entry], target: 'browser', conditions: ['bun'],
     outdir: modules,
-    define: { COUNTER_BYTECODE: JSON.stringify(code) },
+    define: { COUNTER_BYTECODE: JSON.stringify(artifact.bytecode), COUNTER_ARTIFACT: JSON.stringify(artifact) },
   })
   if (!result.success) throw new AggregateError(result.logs)
   for (const file of ['index.html', 'style.css', 'wallets.json']) await Bun.write(join(out, file), Bun.file(join(dir, file)))
