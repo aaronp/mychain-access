@@ -70,7 +70,8 @@ async function run(title: string, task: (log: ReturnType<typeof record>) => Prom
     status(title + ' completed.')
   } catch (error) {
     const reason = error instanceof Error ? error.message : 'Operation failed'
-    status(reason, true)
+    const denied = title === 'Counter.increment()' && reason.includes("can't write to")
+    status(denied ? 'The chain denied this increment. Check the signer’s Counter permissions.' : reason, true)
     log('Error', { reason })
   } finally {
     operation = undefined
@@ -121,12 +122,44 @@ function render() {
     row.append(pick)
     get('keys').append(row)
   }
+  renderCounterAccess()
   renderAdmins()
   renderSessions()
 }
 
 const candidate = get('candidate') as HTMLSelectElement
 const grant = get('grant') as HTMLButtonElement
+// Keep unauthorized calls available as an explicit experiment. The chain still decides.
+function renderCounterAccess() {
+  const key = active.key
+  const session = state.sessions.find(s => s.key === key.address)
+  const allowed = state.admins.includes(key.address) ||
+    (session?.canIncrement && Number(session.expiry) > Date.now() / 1000)
+  const increment = get('increment')
+  increment.textContent = allowed ? 'Increment +1' : 'Increment (test denial)'
+  increment.classList.toggle('primary', !!allowed)
+  get('access-help').hidden = !!allowed
+  if (allowed) return
+  const admin = keys.find(k => state.admins.includes(k.address))
+  const setup = get('setup')
+  setup.hidden = !!session || !admin
+  if (session) {
+    get('access-note').textContent = 'This session is inactive. Choose an admin to approve a new session.'
+    return
+  }
+  get('access-note').textContent = key.name + ' cannot increment this Counter. ' + (admin
+    ? 'Switch to ' + admin.name + ' to review and grant admin rights to this key.'
+    : 'Choose an existing admin to grant access.')
+  setup.onclick = () => {
+    if (!admin) return
+    active = select(admin)
+    render()
+    candidate.value = key.address
+    status('Signing as ' + admin.name + '. Choose Grant admin, then select ' + key.name + ' again.')
+    grant.focus()
+  }
+}
+
 function renderAdmins() {
   const members = get('members')
   members.replaceChildren()
@@ -204,7 +237,7 @@ record('Deploy Counter', active.key.name)('Sandbox', { chain: lab.id, counter: l
 render()
 get('lab').hidden = false
 status('Sandbox ready. Increment directly or approve a session and select its key.')
-setInterval(renderSessions, 60_000)
+setInterval(() => { renderSessions(); renderCounterAccess() }, 60_000)
 const steps = document.querySelectorAll<HTMLButtonElement>('.guide button')
 for (const step of steps) step.onclick = () => {
   for (const item of steps) {
